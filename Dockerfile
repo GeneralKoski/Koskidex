@@ -14,7 +14,7 @@ ARG VERSION=dev
 RUN CGO_ENABLED=0 go build -ldflags="-w -s -X main.version=${VERSION}" -o koskidex main.go
 
 # Final slim image
-FROM alpine:3.24
+FROM alpine:3.25
 
 # Run as a non-root user for security.
 RUN apk upgrade --no-cache \
