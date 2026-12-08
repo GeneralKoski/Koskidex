@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<!-- Source of the link preview image. Render at 1200x675 with device scale factor 2 (2400x1350) and save it in public/. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Koskidex preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;600&display=block" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f2f3ee;
+    --ink: #15171c;
+    --mute: #5d6068;
+    --rule: #c9cbc2;
+    --term: #16181e;
+    --term-line: #2a2d35;
+    --term-mute: #8b8f99;
+    --hit: #f3e15b;
+    --go: #6fd3b1;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 675px; overflow: hidden; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Archivo", sans-serif;
+    padding: 64px 72px 0;
+    display: grid;
+    grid-template-columns: 1fr 460px;
+    grid-template-rows: auto 1fr auto;
+    column-gap: 56px;
+  }
+  .brand {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 800;
+    font-stretch: 112%;
+    font-size: 26px;
+    letter-spacing: -0.01em;
+  }
+  .mark {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    background: var(--ink);
+    color: var(--paper);
+    display: grid; place-items: center;
+    font-size: 22px; font-weight: 800;
+  }
+  h1 {
+    align-self: center;
+    font-size: 84px;
+    line-height: 0.92;
+    font-weight: 900;
+    font-stretch: 125%;
+    letter-spacing: -0.035em;
+  }
+  .term {
+    align-self: center;
+    background: var(--term);
+    color: #e9eaef;
+    border-radius: 14px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 16px;
+    box-shadow: 0 30px 60px -30px rgba(21, 23, 28, 0.55);
+    overflow: hidden;
+  }
+  .req {
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--term-line);
+    color: var(--term-mute);
+  }
+  .req b { color: var(--go); font-weight: 600; margin-right: 10px; }
+  .req em { font-style: normal; color: #ffb4a8; }
+  .row {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    padding: 15px 22px;
+    border-bottom: 1px solid var(--term-line);
+  }
+  .row:last-child { border-bottom: 0; padding-bottom: 20px; }
+  .k { color: var(--term-mute); }
+  .edit {
+    margin-left: 10px;
+    padding: 1px 7px;
+    border: 1px solid #454953;
+    border-radius: 5px;
+    font-size: 12px;
+    color: var(--term-mute);
+    vertical-align: 2px;
+  }
+  .caret { display: inline-block; width: 9px; height: 18px; background: #e9eaef; vertical-align: -3px; margin-left: 2px; }
+  .hit { font-family: "Archivo", sans-serif; font-weight: 700; font-size: 20px; }
+  .hit mark { background: var(--hit); color: var(--ink); padding: 0 3px; }
+  .meta { display: block; color: var(--term-mute); font-size: 13px; margin-top: 4px; }
+  .facts {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    padding-bottom: 52px;
+  }
+  .facts div { border-top: 1.5px solid var(--ink); padding-top: 12px; }
+  .facts span { display: block; color: var(--mute); font-size: 15px; }
+  .facts strong { display: block; font-size: 22px; font-weight: 800; font-stretch: 112%; margin-top: 4px; }
+</style>
+</head>
+<body>
+  <div class="brand"><span class="mark">k</span>Koskidex</div>
+  <h1>Full-text search you run yourself.</h1>
+  <div class="term">
+    <div class="req"><b>GET</b>/indexes/movies/search?q=<em>matrx</em></div>
+    <div class="row"><span class="k">query</span><span>matrx<i class="caret"></i></span></div>
+    <div class="row"><span class="k">typo match</span><span>matrx → matrix<span class="edit">1 edit</span></span></div>
+    <div class="row"><span class="k">top hit</span><span class="hit">The <mark>Matrix</mark><span class="meta">1999, Lana &amp; Lilly Wachowski</span></span></div>
+  </div>
+  <div class="facts">
+    <div><span>Written in</span><strong>Go, one static binary</strong></div>
+    <div><span>Median latency</span><strong>1.1 ms</strong></div>
+    <div><span>Ranking</span><strong>BM25 + vector fusion</strong></div>
+  </div>
+</body>
+</html>
