@@ -4,9 +4,9 @@ Questo file è identico in due repository tenuti allineati. `git remote -v` dice
 
 - **L'originale**, [GeneralKoski/Koskidex](https://github.com/GeneralKoski/Koskidex): qui il motore viene sviluppato
   dal suo autore. `origin` è il repo stesso, si lavora su `main` e non c'è nessun `upstream`. Le sezioni
-  "Il doppio lavoro" e "Rilascio su Welintouch" descrivono cosa fa il fork e da dove arriva la PR `Dieffetech:main`:
+  "Il doppio lavoro" e "Rilascio in produzione" descrivono cosa fa il fork e da dove arriva la PR `Dieffetech:main`:
   qui non sono passi da eseguire, e `upstream-sync.yml` non parte. Il resto del file vale così com'è.
-- **Il fork**, `Dieffetech/koskidex`: lo usa in produzione Welintouch (ricerca pacchetti per significato) ed esiste
+- **Il fork**, `Dieffetech/koskidex`: lo usa in produzione la piattaforma di un cliente (ricerca per significato) ed esiste
   per non dipendere dai tempi del repo originale. Correzioni e aggiornamenti si rilasciano dal fork e si propongono
   sempre anche all'originale. Qui vale tutto il file.
 
@@ -60,11 +60,11 @@ settimana e chiusa da sola quando torna tutto pulito. La issue cita `@GeneralKos
 Il fallimento del workflow manda una mail a chi ha toccato per ultimo il `cron`.
 
 Flusso di una correzione: si accetta la PR di Dependabot (o si corregge a mano) su `main`, la CI è verde, la PR
-all'originale si aggiorna da sola, poi si rilascia su Welintouch (sotto).
+all'originale si aggiorna da sola, poi si rilascia in produzione (sotto).
 
-## Rilascio su Welintouch (dal fork)
+## Rilascio in produzione (dal fork)
 
-L'immagine non si pubblica da qui. Dal repo `welintouch_amedea`:
+L'immagine non si pubblica da qui. Dal repo della piattaforma che lo usa:
 
 ```bash
 devs/scripts/push-koskidex.sh <percorso di questo repo>   # build da questo commit → ECR → compose → server

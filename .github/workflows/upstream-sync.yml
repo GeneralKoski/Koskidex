@@ -99,7 +99,7 @@ jobs:
           fi
 
           {
-            echo "Changes from the Dieffetech fork, used in production by Welintouch."
+            echo "Changes from the Dieffetech fork, used in production in a client platform."
             echo "This pull request follows the fork's \`main\`: new commits there show up here."
             echo "Merge with **Create a merge commit** if you can, so both histories stay the same; otherwise any merge works."
             echo
