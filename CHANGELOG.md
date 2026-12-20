@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-20
+
 ### Added
 - `vector_min_similarity` setting: drops, among the `vector_top_k` documents
   the vector brings in (`hybrid_mode` `union` or `vector`, and the `rrf` and
@@ -232,3 +234,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - robots.txt now advertises per-index `Sitemap:` directives.
 - Internal errors no longer leak raw Go error strings to API clients.
 - Index name is validated (length, path-traversal characters).
+
+[Unreleased]: https://github.com/GeneralKoski/Koskidex/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/GeneralKoski/Koskidex/releases/tag/v0.1.0
